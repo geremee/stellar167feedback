@@ -70,6 +70,7 @@ const StellarFeedback = () => {
                         service_rating: serviceRating,
                         comments: comments.trim() || null,
                         created_at: new Date().toISOString()
+                        assisted_by: assistedBy.trim() || null,
                     }
                 ])
                 .select();
@@ -100,6 +101,7 @@ const StellarFeedback = () => {
                 setServiceRating(0);
                 setComments('');
                 setSubmitted(false);
+                setAssistedBy('');
             }, 2000);
             
         } catch (err) {
@@ -197,6 +199,16 @@ const StellarFeedback = () => {
                                 <option value="reporting">Reporting</option>
                                 <option value="other">Other services</option>
                             </select>
+                        </div>
+
+                        <div className="input-group">
+                            <label>Staff / Person who assisted you</label>
+                            <input
+                                type="text"
+                                placeholder="e.g., Ms. Angela Cruz"
+                                value={assistedBy}
+                                onChange={(e) => setAssistedBy(e.target.value)}
+                            />
                         </div>
                         
                         <div className="double-rating">
